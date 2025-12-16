@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="BuscarCitas">
+  <DataContextMoniker Name="/BuscarCitasDataContext" />
+  <nestedChildShapes>
+    <classShape Id="6f26ba76-6a5c-4e33-b5a4-1214a024f45c" absoluteBounds="1.125, 3.125, 2, 1.9631982421875">
+      <DataClassMoniker Name="/BuscarCitasDataContext/tb_citas" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d7f20fc1-a9f8-4f7d-92f2-da6a71ece939" absoluteBounds="1.1400000000000001, 3.585, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="84d21b56-9ef4-40cc-bbe8-53176bf88a37" absoluteBounds="0.5, 0.75, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/BuscarCitasDataContext/Consultorio" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0d6aa955-2933-4f1f-8b2d-6187b3ea7b2e" absoluteBounds="0.51500000000000012, 1.21, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(1.8125 : 2.52089680989583); (1.8125 : 3.125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BuscarCitasDataContext/Consultorio/Consultorio_tb_citas" />
+      <nodes>
+        <classShapeMoniker Id="84d21b56-9ef4-40cc-bbe8-53176bf88a37" />
+        <classShapeMoniker Id="6f26ba76-6a5c-4e33-b5a4-1214a024f45c" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="48e543e3-5aed-4380-979f-87a4ea266381" absoluteBounds="3.75, 0.875, 2, 1.9631982421875">
+      <DataClassMoniker Name="/BuscarCitasDataContext/Medicos" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4f9f7406-d275-4f32-bc45-f7810e61cf32" absoluteBounds="3.7649999999999997, 1.335, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(3.75 : 2.71079752604167); (2.84375 : 2.71079752604167); (2.84375 : 3.125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BuscarCitasDataContext/Medicos/Medicos_tb_citas" />
+      <nodes>
+        <classShapeMoniker Id="48e543e3-5aed-4380-979f-87a4ea266381" />
+        <classShapeMoniker Id="6f26ba76-6a5c-4e33-b5a4-1214a024f45c" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="57c0ac16-3a60-46e2-8c0c-5f3d07d382db" absoluteBounds="3.75, 3.375, 2, 1.9631982421875">
+      <DataClassMoniker Name="/BuscarCitasDataContext/paciente" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f47f4d2b-be76-403a-9d8d-e06030384aae" absoluteBounds="3.7649999999999997, 3.835, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(3.75 : 4.23159912109375); (3.125 : 4.23159912109375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BuscarCitasDataContext/paciente/paciente_tb_citas" />
+      <nodes>
+        <classShapeMoniker Id="57c0ac16-3a60-46e2-8c0c-5f3d07d382db" />
+        <classShapeMoniker Id="6f26ba76-6a5c-4e33-b5a4-1214a024f45c" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="DB_CitasMedicas1" Class="BuscarCitasDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Table Name="dbo.tb_citas" Member="tb_citas">
+    <Type Name="tb_citas">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="IdMedico" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="id_paciente" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="id_consultorio" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="fecha" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="hora" Type="System.TimeSpan" DbType="Time NOT NULL" CanBeNull="false" />
+      <Association Name="Consultorio_tb_citas" Member="Consultorio" ThisKey="id_consultorio" OtherKey="id_consultorio" Type="Consultorio" IsForeignKey="true" />
+      <Association Name="Medicos_tb_citas" Member="Medicos" ThisKey="IdMedico" OtherKey="IdMedico" Type="Medicos" IsForeignKey="true" />
+      <Association Name="paciente_tb_citas" Member="paciente" ThisKey="id_paciente" OtherKey="id_paciente" Type="paciente" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Consultorio" Member="Consultorio">
+    <Type Name="Consultorio">
+      <Column Name="id_consultorio" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="num_consultorio" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="especialidad_asignada" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="piso" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="estado" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Association Name="Consultorio_tb_citas" Member="tb_citas" ThisKey="id_consultorio" OtherKey="id_consultorio" Type="tb_citas" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Medicos" Member="Medicos">
+    <Type Name="Medicos">
+      <Column Name="IdMedico" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DNI" Type="System.String" DbType="VarChar(8) NOT NULL" CanBeNull="false" />
+      <Column Name="Nombres" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Especialidad" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Telefono" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Association Name="Medicos_tb_citas" Member="tb_citas" ThisKey="IdMedico" OtherKey="IdMedico" Type="tb_citas" />
+    </Type>
+  </Table>
+  <Table Name="dbo.paciente" Member="paciente">
+    <Type Name="paciente">
+      <Column Name="id_paciente" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="dni" Type="System.String" DbType="VarChar(8)" CanBeNull="true" />
+      <Column Name="nombres" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="telefono" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="direccion" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="correo" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Association Name="paciente_tb_citas" Member="tb_citas" ThisKey="id_paciente" OtherKey="id_paciente" Type="tb_citas" />
+    </Type>
+  </Table>
+</Database>
